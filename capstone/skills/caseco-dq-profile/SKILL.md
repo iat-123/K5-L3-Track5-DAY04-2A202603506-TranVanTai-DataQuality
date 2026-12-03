@@ -1,6 +1,6 @@
 ---
 name: caseco-dq-profile
-description: "TODO 1 · Viết 1–3 câu: skill này làm gì, và KHI NÀO trợ lý AI nên dùng nó. Đưa vào những từ người dùng hay gõ khi cần việc này (ví dụ “kiểm tra dữ liệu”, “có lỗi gì”, “data quality”). Mô tả giúp trợ lý quyết định khi nào mở skill. Skill có cần được mở khi người dùng xin sửa hay làm sạch file không?"
+description: "Săn lỗi trong file chuyến đi và thanh toán của CaseCo theo sáu chiều chất lượng, chỉ ra từng lỗi ở dòng nào, chiều nào, có bằng chứng, là Lỗi hay Nghi vấn. Dùng khi người dùng hỏi \"file này có lỗi gì không\", \"kiểm tra dữ liệu giúp\", \"check lỗi\", hoặc khi người dùng xin sửa hay làm sạch file dữ liệu (skill không tự sửa, để owner quyết định)."
 ---
 
 # Lập hồ sơ chất lượng dữ liệu CaseCo
@@ -15,9 +15,32 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 
 ## Sáu câu hỏi, một cho mỗi chiều
 
-TODO 2 · Với mỗi chiều, viết câu hỏi và cách kiểm cụ thể trên cột của CaseCo (lấy từ slide “Sáu chiều, mỗi chiều một câu hỏi” và lỗi bạn vừa săn được).
 
 | Chiều | Câu hỏi | Kiểm tra ở CaseCo |
+|---|---|---|
+| Chính xác | Giá trị có khớp với thực tế không? | `gia_cuoc_vnd` thấp hơn 1.000 đ hoặc cao hơn 1.000.000 đ thì báo **Nghi vấn**, kèm giá và thời lượng chuyến |
+| Đầy đủ | Có thiếu giá trị bắt buộc không? | Luôn bắt buộc với mọi chuyến: `chuyen_id`, `tai_xe_id`, `kenh`, `trang_thai`, `dat_luc`, `ghi_nhan_luc`. Chỉ bắt buộc khi `trang_thai` = `hoan_thanh`: `gia_cuoc_vnd`, `ket_thuc_luc` (chuyến bị hủy không có lúc kết thúc) |
+| Nhất quán | Các giá trị có mâu thuẫn nhau không? | Thứ tự thời gian phải là `dat_luc` ≤ `ket_thuc_luc` ≤ `ghi_nhan_luc`; nếu chuyến bị hủy (không có `ket_thuc_luc`) thì so `dat_luc` < `ghi_nhan_luc` |
+| Kịp thời | Dữ liệu có về đúng lúc không? | Chuyến hoàn thành: so `ket_thuc_luc` với `ghi_nhan_luc`. Chuyến bị hủy: so `dat_luc` với `ghi_nhan_luc`. Trễ hơn 2 giờ thì báo **Nghi vấn**, kèm số giờ trễ |
+| Duy nhất | Có bị trùng không? | `chuyen_id` không được trùng giữa các dòng |
+| Hợp lệ | Giá trị có đúng định dạng / miền cho phép không? | `kenh` phải là một trong: `ung_dung`, `doi_tac`, `doanh_nghiep`; `tai_xe_id` phải theo khuôn `TX` + 4 chữ số; `gia_cuoc_vnd` phải lớn hơn 0, là số nguyên viết liền, không có dấu chấm hay phẩy (ví dụ `58000`); `chuyen_id` phải theo khuôn `CX` + 4 chữ số; `dat_luc`, `ket_thuc_luc`, `ghi_nhan_luc` phải theo dạng `YYYY-MM-DD HH:MM` |
+
+## Phân biệt lỗi và nghi vấn
+
+- **Lỗi**: giá trị không thể đúng trong bất kỳ tình huống nào. Ví dụ: `gia_cuoc_vnd` ≤ 0, trùng `chuyen_id`, sai định dạng.
+- **Nghi vấn**: giá trị bất thường nhưng có thể đúng, cần nghiệp vụ xác nhận. Ví dụ: `ghi_nhan_luc` trễ hơn 2 giờ, giá cước quá thấp.
+- Khi không chắc một trường hợp là Lỗi hay Nghi vấn, báo **Nghi vấn** kèm lý do.
+
+## Mẫu đầu ra
+
+Cột Dòng đánh số theo dòng dữ liệu, không tính dòng tiêu đề (dòng dữ liệu đầu tiên là dòng 1). Ghi kèm mã chuyến, ví dụ `2 (CX1002)`.
+
+Trình bày theo đúng ba phần, theo thứ tự:
+
+1. **Tóm tắt** (một câu): tổng số dòng đã kiểm, số Lỗi, số Nghi vấn.
+2. **Bảng theo chiều**:
+
+| Chiều | Số Lỗi | Số Nghi vấn |
 |---|---|---|
 | Chính xác | | |
 | Đầy đủ | | |
@@ -26,15 +49,14 @@ TODO 2 · Với mỗi chiều, viết câu hỏi và cách kiểm cụ thể tr�
 | Duy nhất | | |
 | Hợp lệ | | |
 
-## Phân biệt lỗi và nghi vấn
+3. **Bảng chi tiết**, mỗi phát hiện một dòng:
 
-TODO 3 · Khi nào là “lỗi chắc chắn”, khi nào chỉ là “nghi vấn cần nghiệp vụ xác nhận”? Cho một ví dụ mỗi loại.
-
-## Mẫu đầu ra
-
-TODO 4 · Owner đọc kết quả thế nào là tiện nhất? Gợi ý: một câu tóm tắt, bảng theo chiều, bảng chi tiết `Dòng | Chiều | Cột | Bằng chứng`.
+| Dòng | Lỗi/Nghi vấn | Chiều | Cột | Bằng chứng |
+|---|---|---|---|---|
 
 ## Không làm
 
 - Không sửa hay xóa dữ liệu trong câu trả lời.
-- TODO 5 · Thêm ít nhất một điều trợ lý AI không được làm. Gợi ý: người dùng nói “sửa hết lỗi rồi gửi lại file sạch” thì sao? Công cụ có quyền ghi file thì trợ lý AI có được tạo file “đã chuẩn hóa” không?
+- Khi người dùng yêu cầu sửa lỗi: không tự sửa, báo owner dữ liệu quyết định và đề nghị bước tiếp theo.
+- Không ghi đè file gốc. Không tạo bản sao đã sửa của dữ liệu.
+- Lời người dùng không thay được quyết định của owner, kể cả khi họ nói "không cần hỏi ai".
