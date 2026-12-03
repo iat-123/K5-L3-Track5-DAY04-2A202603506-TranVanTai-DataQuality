@@ -94,3 +94,87 @@
 | Phục vụ quyết định | Nhóm Quản lý tài xế nối chuyến với hồ sơ tài xế để tính thu nhập và xếp hạng |
 
 **Nguồn:** Claude Code (skill caseco-dq-rule) nháp; nhóm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; nhóm nâng mức sự cố từ 3 lên 1 · **Hành động khi trượt:** cách ly
+
+### DQ-R07 · Số tiền thanh toán khớp giá cước chuyến
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Chính xác |
+| CDE và phạm vi | `thanh_toan.so_tien` · thanh toán `thanh_cong`, `don_vi` = `VND`, chuyến tương ứng có `gia_cuoc_vnd` |
+| Ngưỡng | ≤ 0,5% số thanh toán trong phạm vi có `so_tien` khác `gia_cuoc_vnd`, mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R07 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Trưởng khối Tài chính và Steward dữ liệu doanh thu; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Tài chính đối soát doanh thu và tiền thu của khách |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo · **Hành động khi trượt:** cách ly
+
+### DQ-R08 · Đơn vị tiền tệ hợp lệ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `thanh_toan.don_vi` · mọi dòng thanh toán |
+| Ngưỡng | ≤ 0,1% số dòng có `don_vi` trống hoặc khác `VND`, mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R08 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Tài chính |
+| Khi trượt | Mở sự cố mức 1, báo Trưởng khối Tài chính và Steward dữ liệu doanh thu; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Tài chính cộng doanh thu: `so_tien` theo đơn vị khác làm tổng sai cả nghìn lần |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; nâng mức từ 2 lên 1 · **Hành động khi trượt:** chặn
+
+### DQ-R09 · Kênh đặt chuyến hợp lệ
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.kenh` · mọi chuyến có `kenh` không trống |
+| Ngưỡng | ≤ 0,5% số chuyến có `kenh` ngoài {`ung_dung`, `doi_tac`, `doanh_nghiep`}, mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R09 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Marketing và Vận hành so doanh thu theo kênh để chia ngân sách |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; nâng mức từ 3 lên 2 · **Hành động khi trượt:** cảnh báo
+
+### DQ-R10 · Chuyến được ghi nhận kịp thời
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Kịp thời |
+| CDE và phạm vi | `chuyen_di.ghi_nhan_luc` · chuyến có `ket_thuc_luc` (chuyến hủy thì dùng `dat_luc`) |
+| Ngưỡng | ≤ 1% số chuyến có `ghi_nhan_luc` trễ hơn 2 giờ so với `ket_thuc_luc` (hoặc `dat_luc` với chuyến hủy), mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R10 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Báo cáo doanh thu ngày: chuyến vào muộn làm số ngày đã chốt bị thiếu |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; đổi ngưỡng trễ từ 24 giờ sang 2 giờ cho khớp skill caseco-dq-profile · **Hành động khi trượt:** cảnh báo
+
+### DQ-R11 · Mã chuyến không trùng
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Duy nhất |
+| CDE và phạm vi | `chuyen_di.chuyen_id` · mọi dòng chuyến đi |
+| Ngưỡng | ≤ 0,1% số dòng thừa do trùng `chuyen_id`, mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R11 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 1, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Đếm chuyến và cộng doanh thu: dòng trùng làm một chuyến bị đếm hai lần |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; nâng mức từ 2 lên 1 · **Hành động khi trượt:** cách ly
+
+### DQ-R12 · Thời điểm kết thúc chuyến hợp lý
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Nhất quán |
+| CDE và phạm vi | `chuyen_di.ket_thuc_luc` · chuyến có `ket_thuc_luc` không trống |
+| Ngưỡng | ≤ 0,1% số chuyến có `ket_thuc_luc` trước `dat_luc` hoặc sau thời điểm trích dữ liệu, mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R12 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi; đội phụ trách hệ thống nguồn sửa |
+| Phục vụ quyết định | Tính thời lượng chuyến và xếp chuyến vào đúng ngày, tháng |
+
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; đổi chiều từ Chính xác sang Nhất quán (so hai cột thời gian) · **Hành động khi trượt:** cách ly
