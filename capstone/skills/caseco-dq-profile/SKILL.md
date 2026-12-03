@@ -9,8 +9,9 @@ Mục tiêu: chỉ ra từng lỗi, ở dòng nào, thuộc chiều nào, với 
 
 ## Các bước
 
-1. Xác định bảng: chuyến đi, thanh toán hay tài xế.
+1. Xác định bảng: chuyến đi, thanh toán hay tài xế. Nếu bảng thực tế khác bảng người dùng nói (ví dụ nói "file chuyến đi" nhưng đưa file thanh toán), báo ngay ở đầu câu trả lời và hỏi lại trước khi kiểm.
 2. Kiểm tra từng dòng theo sáu câu hỏi bên dưới.
+   Nếu có file CSV, chạy `python3 scripts/profile.py <chuyen_di.csv> --thanh-toan <thanh_toan.csv> --ngay-trich "2026-11-30 06:00"`, đừng đếm bằng mắt. `scripts/profile.py` nằm trong thư mục của skill này (ví dụ `.claude/skills/caseco-dq-profile/scripts/profile.py`); trên Windows nếu không có `python3` thì dùng `py`.
 3. Trình bày theo mẫu đầu ra.
 
 ## Sáu câu hỏi, một cho mỗi chiều

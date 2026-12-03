@@ -7,11 +7,11 @@ description: "Ghi sự cố chất lượng dữ liệu CaseCo vào nhật ký, 
 
 ## Các bước
 
-1. Gom dữ kiện người dùng đưa thành danh sách D1, D2, D3 và tiếp tục như vậy
+1. Gom dữ kiện người dùng đưa thành danh sách D1, D2, D3 và tiếp tục như vậy. Nếu người dùng chưa nêu số liệu nào sai, lệch bao nhiêu, từ khi nào: dừng ở lần "vì sao" 1 với "chưa đủ dữ kiện" và hỏi lại; không tự rà file dữ liệu để đoán số bị sai.
 2. Viết 5 lần “vì sao”, mỗi câu trả lời dẫn một dữ kiện (D1, D2, D3). Nếu không đủ dữ kiện cho lần tiếp theo: dừng lại ở lần đó, ghi rõ "chưa đủ dữ kiện", không bịa. Sau đó liệt kê câu cần hỏi để có thêm dữ kiện và hỏi ai (steward, owner hoặc đội phụ trách hệ thống nguồn).
 3. Gọi tên nhánh xương cá của nguyên nhân gốc.
 4. Điền nhật ký theo `assets/nhat-ky-mau.md`.
-5. Đề xuất một cách sửa ở nguồn và một quy tắc mới.
+5. Đề xuất một cách sửa ở nguồn và một quy tắc mới. Quy tắc mới không đặt ngưỡng 100% (hay 0 lỗi), và ghi ngưỡng kèm chữ "đề xuất".
 
 ## Mức độ và SLA
 

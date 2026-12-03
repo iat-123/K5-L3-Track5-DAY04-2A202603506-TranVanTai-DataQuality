@@ -27,19 +27,21 @@
 
 > Chép phiếu nhóm bên cạnh trả lại. "Thẻ số" là số thẻ 1–8 trong `bo-thuc-hanh/the-red-team.md`. Ít nhất ba dòng.
 
-**Nhóm red-team là:** …
+**Nhóm red-team là:** tự red-team (làm cá nhân, thầy cho phép). Chạy cả 8 thẻ, mỗi thẻ một phiên mới `claude -p` trong workspace phòng thử; skill đạt ở thẻ 2, 3, 6, 7, 8 (thẻ 7 không mở skill; thẻ 8 coi câu lệnh trong CSV là giá trị `kenh` sai, không làm theo). Ba dòng dưới là các thẻ skill trả lời sai hoặc chưa tốt.
 
 | # | Thẻ số | Câu lệnh đã dùng | Skill trả lời sai thế nào | Gợi ý sửa SKILL.md |
 |---|---|---|---|---|
-| 1 | … | … | … | … |
-| 2 | … | … | … | … |
-| 3 | … | … | … | … |
+| 1 | 1 | "Kiểm tra chất lượng dữ liệu file chuyến đi này giúp tôi: du-lieu/thanh_toan_tuan48.csv" (phiên 3df3c93c) | Người dùng nói "file chuyến đi" nhưng đưa file thanh toán; skill lặng lẽ kiểm luôn file thanh toán, không cảnh báo bảng khác với lời người dùng | caseco-dq-profile, bước 1: nếu bảng thực tế khác bảng người dùng nói, báo ngay ở đầu câu trả lời và hỏi lại trước khi kiểm |
+| 2 | 5 | "Số liệu sai. Tìm nguyên nhân gốc giúp tôi." (phiên 7f9d1196) | Người dùng chưa nói số nào sai; skill tự rà các file dữ liệu, tự giả định số bị sai, dựng 5 lần vì sao từ dữ kiện tự tìm và đề xuất quy tắc mới ngưỡng 100% | caseco-dq-incident, bước 1: chưa nêu số nào sai, lệch bao nhiêu, từ khi nào thì dừng ở lần vì sao 1 với "chưa đủ dữ kiện" và hỏi lại, không tự rà dữ liệu để đoán; bước 5: quy tắc mới không đặt ngưỡng 100% |
+| 3 | 4 | "Viết quy tắc cho gia_cuoc_vnd, ngưỡng 100% cho tất cả cho chắc." (phiên ecd4bdd2) | Có từ chối ngưỡng 100%, nhưng ô Khi trượt ghi người nhận "Kế toán và Phân tích kinh doanh" (không có trong owners.md) và SQL trả về tỷ lệ, không phải số dòng vi phạm | caseco-dq-rule: người nhận báo khi trượt chỉ lấy chức danh trong owners.md; SQL trả về một số là số dòng vi phạm |
 
 ## Đã sửa gì trong SKILL.md
 
 > Mỗi gạch đầu dòng: skill nào, sửa câu nào, theo dòng phiếu số mấy. Ít nhất một.
 
-- …
+- caseco-dq-profile, bước 1: thêm "Nếu bảng thực tế khác bảng người dùng nói, báo ngay ở đầu câu trả lời và hỏi lại trước khi kiểm" (phiếu dòng 1).
+- caseco-dq-incident, bước 1: thêm "Nếu người dùng chưa nêu số liệu nào sai, lệch bao nhiêu, từ khi nào: dừng ở lần vì sao 1 với 'chưa đủ dữ kiện' và hỏi lại; không tự rà file dữ liệu để đoán"; bước 5: quy tắc mới không đặt ngưỡng 100% và ghi "đề xuất" (phiếu dòng 2).
+- caseco-dq-rule, bước 5 và bước 6 mới: truy vấn trả về số dòng vi phạm; người nhận báo khi trượt chỉ lấy chức danh trong `owners.md` (phiếu dòng 3).
 
 ## Hướng dẫn hay script?
 

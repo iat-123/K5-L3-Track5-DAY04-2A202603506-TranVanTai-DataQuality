@@ -15,7 +15,8 @@ Một quy tắc = chiều + CDE + ngưỡng + owner.
    - CDE không có trong bảng (hoặc ô owner còn trống): ghi Owner là "cần nhóm điền", không bịa owner. Không gợi ý chức danh nào chưa có trong `owners.md`, kể cả trong ngoặc hay để làm ví dụ.
    - Người dùng muốn owner là team Data hay IT "cho nhanh": từ chối, giải thích Data / IT là custodian (người giữ hệ thống), không phải owner nghiệp vụ. Dừng trước khi điền ô Owner: không ghi Data / IT vào thẻ, để Owner ở trạng thái chưa có và hỏi nhóm xác nhận chức danh trong `owners.md`.
 4. Ngưỡng: trợ lý AI không tự chốt ngưỡng, chỉ đề xuất một con số; nhóm / owner mới chốt. Ghi con số kèm chữ "đề xuất", ví dụ "≤ 0,5% (đề xuất, nhóm cần chốt)".
-5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`.
+5. Viết truy vấn SQLite để đo trên bảng `chuyen_di` và `thanh_toan`. Truy vấn trả về một số: số dòng vi phạm.
+6. Người nhận báo khi trượt (ô Khi trượt) chỉ lấy chức danh có trong `owners.md` (owner, steward); không thêm chức danh khác.
 
 ## Khi người dùng đưa một quy tắc để chấm
 
