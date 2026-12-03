@@ -1,1 +1,13 @@
 ma_quy_tac,cde,chieu,nguong,hanh_dong,muc_do,owner,sla_khoanh_vung_gio,bao_cho
+DQ-R01,chuyen_di.gia_cuoc_vnd,Đầy đủ,"≥ 99,5% chuyến có giá cước (không trống) mỗi ngày",cach_ly,1,Trưởng khối Vận hành,2,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R02,chuyen_di.gia_cuoc_vnd,Hợp lệ,"≥ 99,5% chuyến có giá cước là số nguyên từ 1.000 đến 1.000.000 đ, mỗi ngày",cach_ly,1,Trưởng khối Vận hành,2,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R03,chuyen_di.trang_thai,Hợp lệ,"≥ 99,5% chuyến có trang_thai thuộc {hoan_thanh, huy} mỗi ngày",cach_ly,1,Trưởng khối Vận hành,2,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R04,chuyen_di.trang_thai,Nhất quán,"≥ 99,0% chuyến khớp mỗi ngày",cach_ly,1,Trưởng khối Vận hành,2,Steward dữ liệu chuyến đi; Steward dữ liệu doanh thu; Đội phụ trách hệ thống nguồn
+DQ-R05,chuyen_di.tai_xe_id,Đầy đủ,"≥ 99,8% chuyến có tai_xe_id không trống mỗi ngày",cach_ly,1,Trưởng nhóm Quản lý tài xế,2,Steward dữ liệu tài xế; Đội phụ trách hệ thống nguồn
+DQ-R06,chuyen_di.tai_xe_id,Hợp lệ,"≥ 99,5% mã khớp mẫu TX + 4 chữ số mỗi ngày",cach_ly,1,Trưởng nhóm Quản lý tài xế,2,Steward dữ liệu tài xế; Đội phụ trách hệ thống nguồn
+DQ-R07,thanh_toan.so_tien,Chính xác,"≤ 0,5% số thanh toán trong phạm vi có so_tien khác gia_cuoc_vnd, mỗi ngày",cach_ly,1,Trưởng khối Tài chính,2,Steward dữ liệu doanh thu; Đội phụ trách hệ thống nguồn
+DQ-R08,thanh_toan.don_vi,Hợp lệ,"≤ 0,1% số dòng có don_vi trống hoặc khác VND, mỗi ngày",chan,1,Trưởng khối Tài chính,2,Steward dữ liệu doanh thu; Đội phụ trách hệ thống nguồn
+DQ-R09,chuyen_di.kenh,Hợp lệ,"≤ 0,5% số chuyến có kenh ngoài {ung_dung, doi_tac, doanh_nghiep}, mỗi ngày",canh_bao,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R10,chuyen_di.ghi_nhan_luc,Kịp thời,"≤ 1% số chuyến có ghi_nhan_luc trễ hơn 2 giờ so với ket_thuc_luc (hoặc dat_luc với chuyến hủy), mỗi ngày",canh_bao,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R11,chuyen_di.chuyen_id,Duy nhất,"≤ 0,1% số dòng thừa do trùng chuyen_id, mỗi ngày",cach_ly,1,Trưởng khối Vận hành,2,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
+DQ-R12,chuyen_di.ket_thuc_luc,Nhất quán,"≤ 0,1% số chuyến có ket_thuc_luc trước dat_luc hoặc sau thời điểm trích dữ liệu, mỗi ngày",cach_ly,2,Trưởng khối Vận hành,24,Steward dữ liệu chuyến đi; Đội phụ trách hệ thống nguồn
