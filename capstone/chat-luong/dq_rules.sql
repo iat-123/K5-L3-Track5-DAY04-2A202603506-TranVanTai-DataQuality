@@ -1,4 +1,4 @@
--- Quy tắc chất lượng chạy được · CaseCo · Nhóm …
+-- Quy tắc chất lượng chạy được · CaseCo · Nhóm 2A202603506-TranVanTai (làm cá nhân)
 -- Mốc: trước buổi Ngày 5. Chạy thử: python3 -m labkit --chay-luat
 --
 -- Quy ước (handout 10):

@@ -1,4 +1,4 @@
-# Quy tắc chất lượng cho CDE · Nhóm …
+# Quy tắc chất lượng cho CDE · Nhóm 2A202603506-TranVanTai (làm cá nhân)
 
 > **Cuối buổi (phần capstone 2:25–2:45):** dùng skill `caseco-dq-rule` nháp ít nhất hai quy tắc cho mỗi CDE
 > `chuyen_di.gia_cuoc_vnd`, `chuyen_di.trang_thai`, `chuyen_di.tai_xe_id`. Nhóm quyết ngưỡng và owner.

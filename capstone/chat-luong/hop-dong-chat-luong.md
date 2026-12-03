@@ -1,4 +1,4 @@
-# Hợp đồng chất lượng dữ liệu · nguồn chuyến đi và thanh toán · Nhóm …
+# Hợp đồng chất lượng dữ liệu · nguồn chuyến đi và thanh toán · Nhóm 2A202603506-TranVanTai (làm cá nhân)
 
 > Mốc: trước buổi Ngày 5. Hợp đồng là cam kết giữa bên sinh dữ liệu (ứng dụng, hệ thống thanh toán) và bên dùng
 > (Data Engineering, báo cáo doanh thu, mô hình tài xế). Mỗi cột ghi kiểu, đơn vị hoặc định dạng, miền giá trị hợp lệ,

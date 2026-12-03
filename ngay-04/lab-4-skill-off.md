@@ -1,4 +1,4 @@
-# Lab 4 · Skill-off · Nhóm …
+# Lab 4 · Skill-off · Nhóm 2A202603506-TranVanTai (làm cá nhân)
 
 > Dữ liệu: `du-lieu/chuyen_di_tuan48.csv` và `du-lieu/thanh_toan_tuan48.csv` (tuần 23–29/11/2026, trích lúc 06:00 ngày 30/11/2026).
 > Điểm tính theo **loại lỗi** bắt được, không theo số dòng. Có một cái bẫy báo động giả: báo nó là lỗi thì cộng một báo động giả.

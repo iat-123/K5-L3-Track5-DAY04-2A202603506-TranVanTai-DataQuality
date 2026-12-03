@@ -1,6 +1,6 @@
 # TEAM · Track 5 · Day 04
 
-- **Tên nhóm**
+- **Tên nhóm** 2A202603506-TranVanTai (làm cá nhân, được thầy cho phép)
 - **Lớp**
 - **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh)**
 
