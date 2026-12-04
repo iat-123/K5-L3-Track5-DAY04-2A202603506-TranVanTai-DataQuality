@@ -21,7 +21,7 @@
 
 > Chặng 2, sau hai lần chạy: dùng skill 3 ghi lỗi nặng nhất vào `ngay-04/nhat-ky-su-co.md`, nhóm duyệt rồi mới lưu. Ghi mã sự cố ở đây.
 
-**Mã sự cố:** …
+**Mã sự cố:** DQ-1
 
 ## Phiếu red-team nhóm nhận được
 
@@ -48,9 +48,9 @@
 
 > Câu hỏi chặng 2: script giúp được gì mà hướng dẫn bằng chữ không làm được? Phần nào vẫn cần hướng dẫn bằng chữ?
 
-**Script làm tốt hơn:** …
-**Vẫn cần hướng dẫn bằng chữ:** …
-**Kết luận:** …
+**Script làm tốt hơn:** Gom nhóm và lọc bằng chứng theo quy tắc cố định (mã, giá trị âm, đơn vị khác chuẩn, lệch số tiền giữa chuyến và thanh toán), liệt kê danh sách mã dòng/mã chuyến cụ thể mà không bỏ sót hay gõ nhầm chi tiết khi tổng hợp.
+**Vẫn cần hướng dẫn bằng chữ:** Xác định đúng chiều chất lượng dữ liệu, phân biệt Lỗi với Nghi vấn (như trễ ghi nhận 38 giờ, giá 0 đi kèm mã FREE100), nhận diện bẫy nghiệp vụ và báo động giả (tách nhóm bị gom chung như ket_thuc_luc hay kenh, gộp nhóm cùng nguyên nhân gốc như HK02) và giữ nguyên tắc không tự sửa dữ liệu.
+**Kết luận:** Script giúp dò và tổng hợp bằng chứng có cấu trúc ổn định, nhưng hướng dẫn bằng chữ vẫn giữ vai trò quyết định trong việc diễn giải ngữ cảnh nghiệp vụ, tách/gộp đúng loại lỗi và tránh báo động giả; đồng thời kết quả thực tế giữa các lượt vẫn chịu ảnh hưởng bởi cách áp dụng hướng dẫn, mức độ bao phủ kiểm tra và model thực thi.
 
 ## Phiếu chấm của quan sát viên
 
