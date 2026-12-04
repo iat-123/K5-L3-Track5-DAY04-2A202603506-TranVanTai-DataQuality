@@ -18,5 +18,5 @@
 | 9 | CX1009 | Lỗi | Nhất quán | `ket_thuc_luc` = `2026-12-22 09:05`, `ghi_nhan_luc` = `2026-11-22 09:06` (ket_thuc_luc muộn hơn ghi_nhan_luc khoảng 1 tháng) | Data Science |
 | 10 | CX1010 | Lỗi | Hợp lệ | `gia_cuoc_vnd` = `-45000` (giá cước âm) | Tài chính |
 
-**Cặp chấm chéo là:** …
-**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** …
+**Cặp chấm chéo là:** không có, làm cá nhân (thầy cho phép ghi như vậy)
+**Một dòng hai cặp ghi khác nhau, và nhóm chốt thế nào:** không áp dụng vì làm cá nhân, không có cặp chấm chéo (thầy cho phép)
