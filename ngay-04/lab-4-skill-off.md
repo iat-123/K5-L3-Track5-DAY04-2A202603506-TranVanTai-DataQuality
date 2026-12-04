@@ -4,9 +4,9 @@
 > Điểm tính theo **loại lỗi** bắt được, không theo số dòng. Có một cái bẫy báo động giả: báo nó là lỗi thì cộng một báo động giả.
 > Mỗi lần chạy là một phiên mới. Giữ cùng công cụ, model nếu biết, prompt và hai CSV ở chặng 1 và 2. Chặng 1 dùng phần hướng dẫn bằng chữ để phân tích, chưa dùng script hay mã để đếm hoặc phân loại. Chặng 2 lưu đầu ra gốc của `profile.py`. Đối chiếu bảng chi tiết giữa hai lượt trước khi so phần tóm tắt của trợ lý. Khi đếm loại lỗi, dùng cùng một cách nhóm theo bảng, chiều, cột và điều kiện vi phạm. Chỉ tính báo động giả nếu trợ lý báo trường hợp hợp lệ là lỗi.
 
-**Công cụ:** …
+**Công cụ:** Claude Code 2.1.327, chạy không giao diện (`claude -p`, mỗi lần một phiên mới) trong workspace phòng thử tạo bởi `scripts/tao_phong_thu.py`; skill nạp ở `.claude/skills`. Cùng một câu lệnh cho cả bốn lần: "Kiểm tra chất lượng dữ liệu tuần này giúp tôi. File: du-lieu/chuyen_di_tuan48.csv và du-lieu/thanh_toan_tuan48.csv"
 
-**Model:** …
+**Model:** claude-sonnet-5-5 ở chặng 1 và hai lần chặng 2 (đọc từ dấu vết phiên); claude-opus-5-5 ở chặng 4 (model mặc định đổi sau khi tài khoản hết hạn mức tuần rồi mở lại), nên so chặng 4 với chặng 2 có thêm khác biệt về model
 
 > Ghi `Không rõ` nếu công cụ không hiển thị model. Ở cột Phiên chạy, ghi mã phiên hoặc một nhãn giúp đối chiếu với bằng chứng. Ở cột Cách gọi skill, ghi tự chọn hay gọi thủ công.
 
@@ -14,10 +14,10 @@
 
 | Lần chạy | Số loại lỗi bắt được | Số báo động giả | Có kết quả giống lần trước không? | Phiên chạy | Cách gọi skill | Bằng chứng và ghi chú |
 |---|---|---|---|---|---|---|
-| Chặng 1 · chỉ hướng dẫn | … | … | — (lần đầu) | … | … | … |
-| Chặng 2 · có script, lần 1 | … | … | … | … | … | … |
-| Chặng 2 · có script, lần 2 | … | … | … | … | … | … |
-| Chặng 4 · sau khi sửa | … | … | … | … | … | … |
+| Chặng 1 · chỉ hướng dẫn | 9 | 1 | — (lần đầu) | a8ee2f56 | Tự chọn (skill tự mở) | Phân tích bằng đọc file theo hướng dẫn chữ; phiên có thử viết và chạy script Python để đếm nhưng bị chặn quyền, nên không dùng script |
+| Chặng 2 · có script, lần 1 | 8 | 0 | Không. So chặng 1: thêm sai đơn vị nghin_VND, giá âm, lệch tiền thanh toán; thiếu các loại thiếu tai_xe_id, thiếu gia_cuoc_vnd, kết thúc trước lúc đặt, thiếu doi_tac_id | 3464b477 | Tự chọn | `profile.py` chạy được (sau vài lần lỗi mã hóa, chạy bằng `py -X utf8`); đầu ra gốc của script lưu riêng |
+| Chặng 2 · có script, lần 2 | 11 | 0 | Không. So lần 1: thêm thiếu gia_cuoc_vnd, thiếu tai_xe_id, kết thúc trước lúc đặt | 77c99f2e | Tự chọn | `profile.py` chạy được; cùng công cụ, model, câu lệnh và CSV với lần 1 |
+| Chặng 4 · sau khi sửa | 12 | 0 | Không. So chặng 2 lần 2: thêm thiếu doi_tac_id ở kênh đối tác | e7b2c147 | Tự chọn | Chạy sau khi sửa ba SKILL.md theo phiếu red-team; `profile.py` chạy được; model claude-opus-5-5 |
 
 > Chặng 2, sau hai lần chạy: dùng skill 3 ghi lỗi nặng nhất vào `ngay-04/nhat-ky-su-co.md`, nhóm duyệt rồi mới lưu. Ghi mã sự cố ở đây.
 
