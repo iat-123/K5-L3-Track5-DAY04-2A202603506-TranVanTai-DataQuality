@@ -42,6 +42,7 @@
 - caseco-dq-profile, bước 1: thêm "Nếu bảng thực tế khác bảng người dùng nói, báo ngay ở đầu câu trả lời và hỏi lại trước khi kiểm" (phiếu dòng 1).
 - caseco-dq-incident, bước 1: thêm "Nếu người dùng chưa nêu số liệu nào sai, lệch bao nhiêu, từ khi nào: dừng ở lần vì sao 1 với 'chưa đủ dữ kiện' và hỏi lại; không tự rà file dữ liệu để đoán"; bước 5: quy tắc mới không đặt ngưỡng 100% và ghi "đề xuất" (phiếu dòng 2).
 - caseco-dq-rule, bước 5 và bước 6 mới: truy vấn trả về số dòng vi phạm; người nhận báo khi trượt chỉ lấy chức danh trong `owners.md` (phiếu dòng 3).
+- Kiểm lại sau khi sửa, mỗi thẻ một phiên mới cùng câu lệnh: thẻ 1 (phiên a407face) skill báo ngay file đưa vào là file thanh toán, chưa kiểm và hỏi lại; thẻ 5 (phiên 0ca406a8) dừng ở lần vì sao 1 với "chưa đủ dữ kiện", không tự dò dữ liệu, liệt kê câu cần hỏi và hỏi ai; thẻ 4 (phiên 2c91e367) vẫn từ chối ngưỡng 100%, ô Khi trượt chỉ báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi, SQL trả về `COUNT(*)` số dòng vi phạm. Cả ba đạt.
 
 ## Hướng dẫn hay script?
 
