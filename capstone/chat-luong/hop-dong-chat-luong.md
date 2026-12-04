@@ -11,7 +11,7 @@
 
 | Cột | Kiểu | Đơn vị hoặc định dạng | Miền giá trị hợp lệ | Quy tắc (mã) | Chiều ODCS |
 |---|---|---|---|---|---|
-| chuyen_di.gia_cuoc_vnd | INTEGER | đồng (VND), số nguyên | 1.000–1.000.000; bắt buộc khi `trang_thai = hoan_thanh` | DQ-R01, DQ-R02 | completeness, conformity |
+| chuyen_di.gia_cuoc_vnd | INTEGER | đồng (VND), số nguyên | 1.000–1.000.000 với chuyến `hoan_thanh` không có mã khuyến mãi; chuyến có `ma_khuyen_mai` được phép thấp hơn, kể cả 0; bắt buộc khi `trang_thai = hoan_thanh` | DQ-R01, DQ-R02 | completeness, conformity |
 | chuyen_di.trang_thai | TEXT | mã chữ thường, nối bằng `_` | {`hoan_thanh`, `huy`}; khớp với thanh toán | DQ-R03, DQ-R04 | conformity, consistency |
 | chuyen_di.tai_xe_id | TEXT | `TX` + 4 chữ số | không trống, khớp mẫu `TX####` | DQ-R05, DQ-R06 | completeness, conformity |
 | chuyen_di.kenh | TEXT | mã chữ thường, nối bằng `_` | {`ung_dung`, `doi_tac`, `doanh_nghiep`} | DQ-R09 | conformity |

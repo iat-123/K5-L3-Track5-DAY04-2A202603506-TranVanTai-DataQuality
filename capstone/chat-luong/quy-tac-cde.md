@@ -11,6 +11,8 @@
 > Owner phải trùng `capstone/skills/caseco-dq-rule/references/owners.md`. Ngưỡng là con số.
 > "Khi trượt" ghi "Mở sự cố mức 1/2/3, báo <ai>". Cách viết theo `capstone/skills/caseco-dq-rule/assets/the-quy-tac.md`.
 
+**Cách xếp mức sự cố:** mức 1 khi lỗi làm sai tổng tiền (doanh thu, tiền trả tài xế hoặc đối tác) mà Tài chính hoặc ban điều hành dùng; mức 2 khi tổng tiền vẫn đúng, chỉ lệch cách chia hoặc thời điểm; mức 3 khi lỗi lẻ tẻ, ít dòng, không ảnh hưởng con số tổng. SLA khoanh vùng theo skill caseco-dq-incident: mức 1 = 2 giờ, mức 2 = 24 giờ, mức 3 = 72 giờ.
+
 ### DQ-R01 · Giá cước không bị trống ở chuyến hoàn thành
 
 | Trường | Giá trị |
@@ -59,7 +61,7 @@
 |---|---|
 | Chiều | Nhất quán |
 | CDE và phạm vi | `chuyen_di.trang_thai` đối chiếu `thanh_toan` · các chuyến `hoan_thanh` hoặc `huy` có `dat_luc` trong ngày đo. Khớp là: chuyến `hoan_thanh` có ít nhất một thanh toán `thanh_cong`; chuyến `huy` không có thanh toán `thanh_cong` nào |
-| Ngưỡng | ≥ 99,0% chuyến khớp mỗi ngày |
+| Ngưỡng | ≥ 99,0% chuyến có trạng thái khớp thanh toán mỗi ngày (chuyến `hoan_thanh` có thanh toán `thanh_cong`; chuyến `huy` không có thanh toán `thanh_cong`) |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R04 · chạy lúc 06:00 hằng ngày |
 | Owner | Trưởng khối Vận hành |
 | Khi trượt | Mở sự cố mức 1, báo Trưởng khối Vận hành, Steward dữ liệu chuyến đi và Steward dữ liệu doanh thu; đội phụ trách hệ thống nguồn sửa |
@@ -149,7 +151,7 @@
 | Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành và Steward dữ liệu chuyến đi; đội phụ trách hệ thống nguồn sửa |
 | Phục vụ quyết định | Báo cáo doanh thu ngày: chuyến vào muộn làm số ngày đã chốt bị thiếu |
 
-**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; đổi ngưỡng trễ từ 24 giờ sang 2 giờ cho khớp skill caseco-dq-profile · **Hành động khi trượt:** cảnh báo
+**Nguồn:** Claude Code (skill caseco-dq-rule) nháp; người làm chốt ngưỡng, mức sự cố, hành động khi trượt và người nhận báo; đổi ngưỡng trễ từ 24 giờ sang 2 giờ cho khớp skill caseco-dq-profile; 2 giờ là ngưỡng nghi vấn theo skill caseco-dq-profile, nên hành động khi trượt chỉ là cảnh báo, không dừng pipeline · **Hành động khi trượt:** cảnh báo
 
 ### DQ-R11 · Mã chuyến không trùng
 
